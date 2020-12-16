@@ -9,9 +9,10 @@ Because assembly is a low-level language, the language itself provides very litt
 	2. [Stylistic Conventions](#stylistic-conventions)
 		1. [Naming Things](#naming-things)
 		2. [File Headers](#file-headers)
-		3. [Ordering](#ordering)
-		4. [Comments](#comments)
-		5. [Formatting](#formatting)
+		3. [Header Guards](#header-guards)
+		4. [Ordering](#ordering)
+		5. [Comments](#comments)
+		6. [Formatting](#formatting)
 
 # Assumptions
 The following is assumed to be true for this project; changes or additions to this project should maintain these assumptions.
@@ -41,11 +42,12 @@ In the case that the CPU will be operating with the A and X registers of the sam
 The following is a list of conventions related to style. While these do not have a direct impact on what code does / should do, they are important to observe as they make the code easier to read and to work with. Some of these conventions may also apply to things other than code, such as data.
 
 ### Naming Things
-* For procedures, their names can be composed of multiple words. These words should be combined without any characters in the middle like underscores. The first character in the name (the first word if the name has multiple words) should be lower-case. If the name is composed of multiple words, then the words after the first word should start with an upper-case letter. For example, `name` and `nameWithManyWords` are valid names, but `Name` and `NameWithManyWords` are not.
-* For memory registers which are global (if they are exposed in an include file), their names should use all lower-case letters (numbers are fine, too). If the name is composed of multiple words, then they should be separated with underscores. For example, `name` and `name2` and `name_with_many_words` are valid names, but `Name` and `NameWithManyWords` are not.
-* For memory registers which are not global (if it is declared in a source file but not exposed in an include file), their names should be composed with all lower-case letters (numbers are fine, too) and end with an underscore. If the name is composed of multiple words, then they should be separated with underscores. For example, `name_` and `name2` and `name_with_many_words_` are valid names, but `name` and `Name_` and `nameWithManyWords_` are not.
-* For labels (like those used for branching or aliases), their names can be composed of multiple words like procedures. However, the names for labels should start with a capital letter and, if the name is composed of multiple words, the words should be separated with underscores. For example, `Name` and `Name_With_Many_Words` are valid names, but `name` and `NameWithManyWords` are not.
-* For macros, their names can be composed of multiple words like procedures and labels. However, the names for macros should use all upper-case letters (numbers are fine, too). If the name is composed of multiple words, then the words should be separated with underscores. For example, `NAME` and `NAME_WITH_MANY_WORDS` are valid names, but `Name` and `NAMEWITHMANYWORDS` are not.
+* **For files**, the file name should be all lower-case. If the file name is composed of multiple words, then the words should be separated by underscores. For example, `name` and `name_with_many_words` are valid names, but `Name` and `name with many words` are not.
+* **For procedures**, their names can be composed of multiple words. These words should be combined without any characters in the middle like underscores. The first character in the name (the first word if the name has multiple words) should be lower-case. If the name is composed of multiple words, then the words after the first word should start with an upper-case letter. For example, `name` and `nameWithManyWords` are valid names, but `Name` and `NameWithManyWords` are not.
+* **For global memory registers** (if they are exposed in an include file), their names should use all lower-case letters (numbers are fine, too). If the name is composed of multiple words, then they should be separated with underscores. For example, `name` and `name2` and `name_with_many_words` are valid names, but `Name` and `NameWithManyWords` are not.
+* **For local memory registers** (if it is declared in a source file but not exposed in an include file), their names should be composed with all lower-case letters (numbers are fine, too) and end with an underscore. If the name is composed of multiple words, then they should be separated with underscores. For example, `name_` and `name2` and `name_with_many_words_` are valid names, but `name` and `Name_` and `nameWithManyWords_` are not.
+* **For labels** (like those used for branching, aliases, or marking data), their names can be composed of multiple words like procedures. However, the names for labels should start with a capital letter and, if the name is composed of multiple words, the words should be separated with underscores. For example, `Name` and `Name_With_Many_Words` are valid names, but `name` and `NameWithManyWords` are not.
+* **For macros**, their names can be composed of multiple words like procedures and labels. However, the names for macros should use all upper-case letters (numbers are fine, too). If the name is composed of multiple words, then the words should be separated with underscores. For example, `NAME` and `NAME_WITH_MANY_WORDS` are valid names, but `Name` and `NAMEWITHMANYWORDS` are not.
 
 ### File Headers
 All text files should begin with a file header. The file header should have the name of the project and a brief description of it, a copyright declaration with the year, and information about how the project is licensed.
@@ -53,34 +55,53 @@ All text files should begin with a file header. The file header should have the 
 An example file header for an assembly file is shown below:
 
 ```
-    ; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    ; This file is a part of Venture Below, a game for the SNES.
-    ; Copyright (C) 2020 Nicholas Lovdahl
+; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; This file is a part of Venture Below, a game for the SNES.
+; Copyright (C) 2020 Nicholas Lovdahl
 
-    ; Venture Below is free software: you can redistribute it and/or modify it
-    ; under the terms of the GNU General Public License as published by the Free
-    ; Software Foundation, either version 3 of the License, or (at your option) any
-    ; later version.
+; Venture Below is free software: you can redistribute it and/or modify it
+; under the terms of the GNU General Public License as published by the Free
+; Software Foundation, either version 3 of the License, or (at your option) any
+; later version.
 
-    ; Venture Below is distributed in the hope that it will be useful, but WITHOUT
-    ; ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
-    ; FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
-    ; details.
+; Venture Below is distributed in the hope that it will be useful, but WITHOUT
+; ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+; FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+; details.
 
-    ; You should have received a copy of the GNU General Public License along with
-    ; Venture Below. If not, see <https://www.gnu.org/licenses/>.
-    ; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; You should have received a copy of the GNU General Public License along with
+; Venture Below. If not, see <https://www.gnu.org/licenses/>.
+; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+### Header Guards
+All include files should have header guards. These header guards help to protect against multiple inclusions during compilation. The start of the header guard should be declared towards the start of the include file, just after the file header; the end of the header guard is at the end of the file. The name used for the header guard should be the name of the file in upper-case letters with `_INCLUDED_` appended to the end of it. The end of the header guard should have a comment on the same line - this comment should be the name used for the header guard.
+
+An example of a header guard is shown below:
+
+```
+; file header here...
+
+.ifndef FILE_NAME_INCLUDED_
+FILE_NAME_INCLUDED_ = 1
+
+; the contents of the include file here...
+
+.endif ; FILE_NAME_INCLUDED_
 ```
 
 ### Ordering
 The contents of files with or related to code should be ordered in a certain way. This order is as follows:
 
 1. The file header.
-2. Include statements.
-3. Code that is global (exposed in an include file).
-4. Code that is local (such as helper functions).
-5. Memory registers that are global (exposed in an include file).
-6. Memory registers that are local.
+2. The start of the header guard (if an include file).
+3. The appropriate include file for a source file (if a source file).
+4. Other include statements.
+5. Code that is global (exposed in an include file).
+6. Code that is local (not exposed in an include file).
+7. Memory registers that are global (exposed in an include file).
+8. Memory registers that are local.
+9. The end of the header guard (if an include file).
 
 ### Comments
 * Try to keep comments short and descriptive. Balance these requirements as best you can.
