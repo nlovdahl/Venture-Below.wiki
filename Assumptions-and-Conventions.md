@@ -57,7 +57,7 @@ An example file header for an assembly file is shown below:
 ```
 ; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ; This file is a part of Venture Below, a game for the SNES.
-; Copyright (C) 2020 Nicholas Lovdahl
+; Copyright (C) 2021 Nicholas Lovdahl
 
 ; Venture Below is free software: you can redistribute it and/or modify it
 ; under the terms of the GNU General Public License as published by the Free
@@ -114,3 +114,4 @@ The contents of files with or related to code should be ordered in a certain way
 * Instructions should be written using all lower-case characters.
 * Code should be indented using a tab character, not spaces.
 * If there is a comment after an instruction, leave a single space between the instruction and the start of the comment.
+* Try to limit the length of lines to 80 characters.
