@@ -1,9 +1,5 @@
 This page holds the source code used to create the diagrams used in this wiki. These diagrams are created using [LaTeX](https://en.wikipedia.org/wiki/LaTeX). The following source should reproduce these diagrams.
 
-# Table of Contents
-1. [Action System](#action-system-diagrams)
-	1. [Periodic Action Buffer Diagram](#periodic-action-buffer-diagram)
-
 # Action System
 See [Action System](https://github.com/nlovdahl/Venture-Below/wiki/Action-System).
 
