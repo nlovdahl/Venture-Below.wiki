@@ -4,10 +4,6 @@ The action system allows for two types of actions: periodic and continuous. Peri
 
 The reasons for having actions and an action system are that it allows for the encapsulation, organization, and timing of procedures. Actions can be conceptualized as packets consisting of a procedure and an associated value; actions can take place over a finite period of time and be organized into sets, or they can work continuously; and actions have predictable timing: they are triggered by v-blank and can be called at most once per frame (1/60th of a second for NTSC).
 
-# Table of Contents
-1. [Periodic Action System](#periodic-action-system)
-2. [Continuous Action System](#continuous-action-system)
-
 # Periodic Action System
 **Periodic Action Packet**
 
