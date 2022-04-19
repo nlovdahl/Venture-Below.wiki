@@ -1,19 +1,5 @@
 Because assembly is a low-level language, the language itself provides very little protection against making mistakes. Likewise, the language provides almost no abstraction - it is harder to write and understand code or to conceptualize what is being done at a high level. This makes it important to have an explicit list of assumptions made when programming, as well as a set of conventions as to what code should look like or do. This page provides a list of the assumptions that may be assumed (and must be maintained) as well as the conventions that should be observed with this project.
 
-# Table of Contents
-1. [Assumptions](#assumptions)
-2. [Conventions](#conventions)
-	1. [Programming Conventions](#programming-conventions)
-		1. [Calling Procedures](#calling-procedures)
-		2. [Passing and Receiving Values](#passing-and-receiving-values)
-	2. [Stylistic Conventions](#stylistic-conventions)
-		1. [Naming Things](#naming-things)
-		2. [File Headers](#file-headers)
-		3. [Header Guards](#header-guards)
-		4. [Ordering](#ordering)
-		5. [Comments](#comments)
-		6. [Formatting](#formatting)
-
 # Assumptions
 The following is assumed to be true for this project; changes or additions to this project should maintain these assumptions.
 
