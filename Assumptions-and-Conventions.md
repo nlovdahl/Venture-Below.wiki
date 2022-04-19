@@ -101,8 +101,8 @@ The contents of files with or related to code should be ordered in a certain way
 ; NAME: procedureName
 ; DESCRIPTION: A description of what the procedure is expected to do.
 ; PARAMETERS:
-;     param1 (IO, word) - What this parameter is for.
-;     param2 (I, byte) - What this parameter is for.
+;   param1 (IO, word) - What this parameter is for.
+;   param2 (I, byte) - What this parameter is for.
 ; RETURNS: Whatever the parameter returns.
 ; ~~~~~~~~~~~~~~~~
 .proc procedureName
