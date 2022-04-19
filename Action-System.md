@@ -16,7 +16,7 @@ Periodic actions are composed into packets. Each packet has a procedure pointer 
 
 The packet for periodic actions does not include information about how packets should be arranged together - this is handled by the periodic action buffer.
 
-![Periodic Action Buffer Diagram](images/periodic_action_buffer_diagram.png)
+[[/images/periodic_action_buffer_diagram.png|Periodic Action Buffer Diagram]]
 
 The periodic action system uses a circular buffer of packets to store a sequence or sequences of actions. There are pointers to start of the circular buffer's contents, the end of the circular buffer's contents, the first action set marker (if any), the last action set marker (if any), and a count of the number of elements currently in the circular buffer.
 
