@@ -57,7 +57,7 @@ An example file header for an assembly file is shown below:
 ```
 ; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ; This file is a part of Venture Below, a game for the SNES.
-; Copyright (C) 2021 Nicholas Lovdahl
+; Copyright (C) 2022 Nicholas Lovdahl
 
 ; Venture Below is free software: you can redistribute it and/or modify it
 ; under the terms of the GNU General Public License as published by the Free
@@ -108,7 +108,21 @@ The contents of files with or related to code should be ordered in a certain way
 * Avoid making superfluous or obvious comments. For example, a comment explaining a single load instruction isn't very helpful and shouldn't be used. This involves some judgement; apply common-sense where possible. When in doubt, however, make a comment.
 * Complicated or non-obvious procedures or macros should have comments explaining what they do. These comments should also detail what parameters are expected, what values (if any) are returned, and where these are expected to take place.
 * Memory registers used to hold data (acting like variable, perhaps) should have a comment used to explain what they are used for. If the its purpose is obvious from just its name, however, no comments is needed.
-* Procedures, macros, and memory registers which are global (if they are exposed in an include file) then the comments describing what they do should be in the include file. Otherwise, the comments should be in the source file where they were declared.
+* Procedures should have a header comment which explains what the procedure does, what its parameters are, if those parameters are inputs and / or outputs and their size, and what the procedure returns (if anything). An example of a header comment is shown below:
+
+```
+; ~~~~~~~~~~~~~~~~
+; NAME: procedureName
+; DESCRIPTION: A description of what the procedure is expected to do.
+; PARAMETERS:
+;     param1 (IO, word) - What this parameter is for.
+;     param2 (I, byte) - What this parameter is for.
+; RETURNS: Whatever the parameter returns.
+; ~~~~~~~~~~~~~~~~
+.proc procedureName
+; Code and stuff...
+.endproc
+```
 
 ### Formatting
 * Instructions should be written using all lower-case characters.
